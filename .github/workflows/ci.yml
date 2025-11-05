@@ -1,0 +1,50 @@
+
+name: CI - Web Demo (Tests & Coverage to CodeClimate)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Download Code Climate Test Reporter
+        run: |
+          curl -L https://github.com/codeclimate/test-reporter/releases/latest/download/cc-test-reporter-linux-amd64 > ./cc-test-reporter
+          chmod +x ./cc-test-reporter
+
+      - name: Before build
+        run: ./cc-test-reporter before-build
+        env:
+          CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
+
+      - name: Run tests with coverage
+        run: npm test
+
+      - name: Format coverage to Code Climate
+        run: ./cc-test-reporter format-coverage -t lcov -o coverage/codeclimate.json coverage/lcov.info
+
+      - name: Upload coverage to Code Climate
+        run: ./cc-test-reporter upload-coverage -i coverage/codeclimate.json
+        env:
+          CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
+
+      - name: Save coverage HTML as artifact (opcional)
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html
+          path: coverage

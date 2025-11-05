@@ -1,0 +1,31 @@
+{
+  "name": "quality-web-demo",
+  "version": "1.0.0",
+  "description": "Aplicación web visual para demo de CodeClimate: mantenibilidad, duplicación y cobertura (Jest + jsdom).",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest --coverage",
+    "serve": "node src/server.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jsdom": "^24.0.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "public/**/*.js",
+      "!public/assets/**/*.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html"
+    ],
+    "setupFiles": [
+      "./__tests__/setupDom.js"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+
+version: "2"
+checks:
+  similar-code:
+    enabled: true
+  method-complexity:
+    enabled: true
+  method-lines:
+    enabled: true
+  file-lines:
+    enabled: true
+plugins:
+  duplication:
+    enabled: true
+    config:
+      languages:
+      - javascript
+exclude_patterns:
+  - "coverage/"
+  - "node_modules/"
+  - "**/*.test.js"
+  - ".github/"

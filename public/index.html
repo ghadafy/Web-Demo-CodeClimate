@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quality Web Demo — CodeClimate</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Web Demo</h1>
+      <p class="subtitle">
+        Practica con CodeClimate (mantenibilidad, duplicación, cobertura)
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Agregar tarea</h2>
+        <form id="task-form">
+          <input
+            id="task-input"
+            type="text"
+            placeholder="Descripción de la tarea..."
+            required
+          />
+          <button type="submit" class="btn">Agregar</button>
+          <button type="button" id="quick-add" class="btn btn-secondary">
+            Agregar rápida
+          </button>
+        </form>
+        <small class="hint"
+          >Tip: "Agregar rápida" contiene código duplicado intencional para que
+          CodeClimate lo detecte.</small
+        >
+      </section>
+
+      <section class="card">
+        <h2>Listado</h2>
+        <div class="filters">
+          <input id="search" type="text" placeholder="Buscar..." />
+          <select id="status-filter">
+            <option value="all">Todas</option>
+            <option value="pending">Pendientes</option>
+            <option value="done">Completadas</option>
+          </select>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Métricas (simples)</h2>
+        <div id="metrics">
+          <p>Total: <span id="m-total">0</span></p>
+          <p>Pendientes: <span id="m-pending">0</span></p>
+          <p>Completadas: <span id="m-done">0</span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small
+        >Demo didáctica — Refactoriza para mejorar mantenibilidad y reducir
+        duplicación.</small
+      >
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
